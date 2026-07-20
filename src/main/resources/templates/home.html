@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Atlas - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+
+        /* Top bar */
+        .top-bar {
+            background-color: #f44336;
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .drawer-toggle {
+            background-color: white;
+            color: #f44336;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-right: 16px;
+            cursor: pointer;
+        }
+
+        /* Drawer */
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -450px;
+            width: 250px;
+            height: 100%;
+            background-color: #ffffff;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+            padding: 20px;
+            transition: left 0.3s ease;
+            z-index: 1000;
+        }
+
+        .drawer.open {
+            left: 0;
+        }
+
+        .drawer a {
+            display: block;
+            padding: 10px;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #333;
+            border-radius: 6px;
+        }
+
+        .drawer a.active {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 500;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        /* Main content */
+        .main-content {
+            padding: 2rem;
+            margin-top: 60px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <button class="drawer-toggle" onclick="toggleDrawer()">A</button>
+    <span style="font-size: 1.2rem;">Atlas - Home</span>
+</div>
+
+<!-- Overlay to detect outside clicks -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer">
+    <a th:href="@{/home}" class="active">Home</a>
+    <a th:href="@{/give}">Give</a>
+    <a th:href="@{/receive}">Receive</a>
+    <a th:href="@{/totalsales}">Total Sales</a>
+    <a th:href="@{/list}">List</a>
+    <a th:href="@{/alerts}">Alerts</a>
+    <a th:href="@{/orders}">Order List</a>
+    <a th:href="@{/help}">Help</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <h2 th:if="${user != null}">Welcome, <span th:text="${user.name}">User</span>!</h2>
+    <h2 th:unless="${user != null}">Welcome!</h2>
+
+    <p>This is your home page. Use the side menu to navigate.</p>
+</div>
+
+<script>
+    function toggleDrawer() {
+        document.getElementById("drawer").classList.add("open");
+        document.getElementById("overlay").classList.add("show");
+    }
+
+    function closeDrawer() {
+        document.getElementById("drawer").classList.remove("open");
+        document.getElementById("overlay").classList.remove("show");
+    }
+</script>
+
+</body>
+</html>

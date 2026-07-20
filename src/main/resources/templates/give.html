@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Give - Atlas</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+    }
+
+    .top-bar {
+        background-color: #f44336;
+        color: white;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+    }
+
+    .drawer-toggle {
+        background-color: white;
+        color: #f44336;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        font-weight: bold;
+        margin-right: 16px;
+        cursor: pointer;
+    }
+
+    .drawer {
+        position: fixed;
+        top: 0;
+        left: -450px;
+        width: 250px;
+        height: 100%;
+        background-color: #ffffff;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+        padding: 20px;
+        transition: left 0.3s;
+        z-index: 1000;
+    }
+
+    .drawer.open {
+        left: 0;
+    }
+
+    .drawer a {
+        display: block;
+        padding: 10px;
+        margin: 10px 0;
+        text-decoration: none;
+        color: #333;
+        border-radius: 6px;
+    }
+
+    .drawer a.active {
+        background-color: #f44336;
+        color: white;
+    }
+
+    .main-content {
+        padding: 1.5rem;
+        margin-top: 60px;
+    }
+
+    .give-entry {
+        background: white;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        position: relative;
+    }
+
+    .delete-button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: #f44336;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    /* Floating Plus Button */
+    .add-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+        cursor: pointer;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1500;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+        background-color: #fff;
+        margin: 10% auto;
+        padding: 20px;
+        border-radius: 10px;
+        width: 300px;
+    }
+
+    .modal-content input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+    }
+
+    .modal-content button {
+        background-color: #f44336;
+        color: white;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+  </style>
+</head>
+<body onclick="closeDrawerOnOutsideClick(event)">
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <button class="drawer-toggle" onclick="toggleDrawer()">A</button>
+  <span style="font-size: 1.2rem;">Atlas - Give</span>
+</div>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer">
+  <a th:href="@{/home}">Home</a>
+  <a th:href="@{/give}" class="active">Give</a>
+  <a th:href="@{/receive}">Receive</a>
+  <a th:href="@{/totalsales}">Total Sales</a>
+  <a th:href="@{/list}">List</a>
+  <a th:href="@{/alerts}">Alerts</a>
+  <a th:href="@{/orders}">Order List</a>
+  <a th:href="@{/help}">Help</a>
+  <a th:href="@{/logout}">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+  <h2>People to Give Money To</h2>
+
+  <div th:each="give : ${gives}" class="give-entry">
+    <p><strong>Name:</strong> <span th:text="${give.personName}">Person Name</span></p>
+    <p><strong>Amount:</strong> ₹<span th:text="${give.amountToGive}">0.00</span></p>
+    <form th:action="@{'/give/delete/' + ${give.id}}" method="post">
+      <button type="submit" class="delete-button">Delete</button>
+    </form>
+  </div>
+</div>
+
+<!-- Add Button -->
+<button class="add-button" onclick="showModal()">+</button>
+
+<!-- Modal -->
+<div id="addModal" class="modal">
+  <div class="modal-content">
+    <form th:action="@{/give/add}" method="post">
+      <input type="text" name="personName" placeholder="Person's Name" required />
+      <input type="number" name="amountToGive" placeholder="Amount" required step="0.01" />
+      <button type="submit">Add Entry</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function toggleDrawer() {
+      document.getElementById("drawer").classList.toggle("open");
+  }
+
+  function closeDrawerOnOutsideClick(event) {
+    const drawer = document.getElementById("drawer");
+    if (drawer.classList.contains("open") && !drawer.contains(event.target) && !event.target.classList.contains("drawer-toggle")) {
+      drawer.classList.remove("open");
+    }
+  }
+
+  function showModal() {
+      document.getElementById("addModal").style.display = "block";
+  }
+
+  window.onclick = function(event) {
+      const modal = document.getElementById("addModal");
+      if (event.target === modal) {
+          modal.style.display = "none";
+      }
+  };
+</script>
+
+</body>
+</html>
