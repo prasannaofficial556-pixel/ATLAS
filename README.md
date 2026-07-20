@@ -212,7 +212,7 @@ Controller --> Client
 ### Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/atlas.git
+git clone https://github.com/prasannaofficial556/atlas.git
 ```
 
 ### Navigate
